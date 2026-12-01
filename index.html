@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MesaZero · Canal próprio de pedidos</title>
+<meta name="description" content="MesaZero: cardápio digital, pedido, cozinha (KDS), Pix com split, WhatsApp com IA, NFC-e, assinatura e DRE conciliado para foodservice.">
+<meta name="theme-color" content="#f6f6f8">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/lavanda.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<!-- Tipografia local do Lavanda Minimal: DM Sans (dm-sans.woff2) e Roboto Flex (roboto-flex.woff2). -->
+<script src="assets/tema.js" defer></script>
+<style>
+  /* Ajustes locais: o restante vem de assets/site.css, só com tokens do sistema. */
+  .lm-root { background: var(--lm-canvas); }
+  .top-nav .lm-chip--filter { min-block-size: 32px; }
+</style>
+</head>
+<body class="lm-root">
+<div class="top-site">
+  <nav class="top-nav" aria-label="Seções">
+    <a class="lm-btn lm-btn--sm" href="index.html" aria-current="page">Produto</a>
+    <a class="lm-btn lm-btn--sm" href="cardapio.html">Demonstração</a>
+    <a class="lm-btn lm-btn--sm" href="dre.html">DRE</a>
+    <button class="lm-btn lm-btn--sm" type="button" id="btnTema">Tema escuro</button>
+  </nav>
+
+  <header class="topo">
+    <div>
+      <p class="lm-eyebrow">Sistema OpenBot · foodservice</p>
+      <h1>MesaZero</h1>
+      <p class="lm-lead">Canal próprio de pedidos para foodservice no Brasil: cardápio, WhatsApp com IA, cozinha (KDS), Pix e cartão com split, NFC-e, assinatura e um DRE que cruza nota fiscal, repasse do PSP, fatura de marketplace e ficha técnica para mostrar lucro por prato e por canal.</p>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="lm-kpi"><span class="lm-kpi__label">Módulos do MVP</span><span class="lm-kpi__value">8<span class="lm-kpi__unit">prontos</span></span><span class="lm-kpi__delta">P0 vendável</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">Além do MVP</span><span class="lm-kpi__value">3<span class="lm-kpi__unit">entregues</span></span><span class="lm-kpi__delta">iFood, campanha, preço mínimo</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">Pendências</span><span class="lm-kpi__value">6<span class="lm-kpi__unit">frentes</span></span><span class="lm-kpi__delta">fidelidade, estoque, multimarca</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">Banco</span><span class="lm-kpi__value">16<span class="lm-kpi__unit">Postgres</span></span><span class="lm-kpi__delta">RLS por loja</span></div>
+  </div>
+
+  <section class="bloco">
+    <h2>O que o sistema faz</h2>
+    <p class="lm-meta">Cada módulo abaixo existe no código, com o estado real de implementação.</p>
+    <div class="grade">
+      <article class="lm-card">
+        <h3>Cardápio com opcionais e pizza meio a meio</h3>
+        <p>Preço recalculado no servidor, nunca no navegador. Ficha técnica por prato alimenta o CMV.</p>
+      </article>
+      <article class="lm-card">
+        <h3>Pedido, cozinha e status</h3>
+        <p>Pedido gera evento imutável, entra no KDS e dispara mensagem de status ao cliente.</p>
+      </article>
+      <article class="lm-card">
+        <h3>Pix e cartão com split</h3>
+        <p>Webhook idempotente e ledger de partida dobrada: cada centavo tem origem e destino.</p>
+      </article>
+      <article class="lm-card">
+        <h3>WhatsApp com IA</h3>
+        <p>Número oficial, opt-in registrado e custo por template medido, sem disparo fora de consentimento.</p>
+      </article>
+      <article class="lm-card">
+        <h3>NFC-e</h3>
+        <p>XML gerado, rejeição entra em fila e reprocessa com retry controlado.</p>
+      </article>
+      <article class="lm-card">
+        <h3>Assinatura e medição</h3>
+        <p>Plano com medição de uso e excedente cobrado sobre o que passou da franquia.</p>
+      </article>
+      <article class="lm-card">
+        <h3>DRE conciliado</h3>
+        <p>Nota fiscal, repasse do PSP, fatura de marketplace e ficha técnica na mesma conta: lucro por prato e por canal.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>Estado de cada frente</h2>
+    <p class="lm-meta">Pronto, além do MVP ou ainda não implementado — sem maquiar o que falta.</p>
+    <div class="lm-table-wrap">
+      <table class="lm-table">
+        <caption>Frentes do MesaZero</caption>
+        <thead>
+          <tr><th scope="col">Frente</th><th scope="col">Estado</th><th scope="col">Onde está</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Onboarding com link público e cardápio</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/stores</td></tr>
+          <tr><td>Cardápio com opcionais e meio a meio</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/menu/pricing.ts</td></tr>
+          <tr><td>Pedido, KDS e evento imutável</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/orders</td></tr>
+          <tr><td>Pix e cartão com split e ledger</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/payments</td></tr>
+          <tr><td>WhatsApp oficial com IA</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/whatsapp</td></tr>
+          <tr><td>NFC-e com fila e retry</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/fiscal</td></tr>
+          <tr><td>Assinatura, medição e excedente</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/subscription</td></tr>
+          <tr><td>DRE conciliado com CMV</td><td><span class="lm-chip lm-chip--success">Pronto</span></td><td>apps/api/src/dre</td></tr>
+          <tr><td>Importação de fatura do iFood</td><td><span class="lm-chip lm-chip--accent">Além do MVP</span></td><td>CSV com comissão real</td></tr>
+          <tr><td>Campanha de recuperação</td><td><span class="lm-chip lm-chip--accent">Além do MVP</span></td><td>opt-in, teto diário, receita atribuída</td></tr>
+          <tr><td>Preço mínimo sugerido por prato</td><td><span class="lm-chip lm-chip--accent">Além do MVP</span></td><td>deriva do DRE</td></tr>
+          <tr><td>Fidelidade e cashback</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>P1</td></tr>
+          <tr><td>Estoque com baixa automática</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>P1</td></tr>
+          <tr><td>Multimarcas por cozinha</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>P1</td></tr>
+          <tr><td>Crédito e antecipação</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>P2</td></tr>
+          <tr><td>PWA do entregador</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>P2</td></tr>
+          <tr><td>RAG com pgvector</td><td><span class="lm-chip lm-chip--warning">Pendente</span></td><td>extensão ligada, sem tabelas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>Stack</h2>
+    <p class="lm-meta">O que sustenta a operação.</p>
+    <div class="grade">
+      <article class="lm-card"><h3>Aplicação</h3><p>Next.js 15, React e TypeScript no painel; NestJS na API.</p></article>
+      <article class="lm-card"><h3>Dados</h3><p>Postgres 16 com RLS por loja, SQL explícito; Redis e BullMQ nas filas.</p></article>
+      <article class="lm-card"><h3>Operação</h3><p>Docker para subir banco e cache; migração e seed com papel dono, runtime sem bypass de RLS.</p></article>
+    </div>
+  </section>
+
+  <div class="lm-callout lm-callout--warning">
+    <p class="lm-callout__title">Esta página é a vitrine estática do sistema</p>
+    <p>A aplicação real precisa de servidor: API, Postgres com RLS e Redis. A demonstração de cardápio e cozinha roda no navegador, sem backend. Quando a cota da Vercel liberar, as duas voltam para lá com domínio próprio.</p>
+  </div>
+
+  <footer class="rodape">
+    <p>MesaZero · sistema criado no OpenBot. Página estática em Lavanda Minimal, servida pelo GitHub Pages e embutida no hub do Jarvis.</p>
+  </footer>
+</div>
+</body>
+</html>

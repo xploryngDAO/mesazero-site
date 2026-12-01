@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MesaZero · Demonstração de cardápio e cozinha</title>
+<meta name="description" content="Demonstração estática do MesaZero: cardápio com opcionais, carrinho com total recalculado e cozinha (KDS) com os três estados do pedido.">
+<meta name="theme-color" content="#f6f6f8">
+<meta name="color-scheme" content="light dark">
+<!-- Tipografia local do Lavanda Minimal: DM Sans (dm-sans.woff2) e Roboto Flex (roboto-flex.woff2). -->
+<link rel="stylesheet" href="assets/lavanda.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/tema.js" defer></script>
+<script src="assets/cardapio.js" defer></script>
+<style>
+  /* Ajustes locais: o restante vem de assets/site.css, só com tokens do sistema. */
+  .lm-root { background: var(--lm-canvas); }
+  .top-nav .lm-chip--filter { min-block-size: 32px; }
+</style>
+</head>
+<body class="lm-root">
+<div class="top-site">
+  <nav class="top-nav" aria-label="Seções">
+    <a class="lm-btn lm-btn--sm" href="index.html">Produto</a>
+    <a class="lm-btn lm-btn--sm" href="cardapio.html" aria-current="page">Demonstração</a>
+    <a class="lm-btn lm-btn--sm" href="dre.html">DRE</a>
+    <button class="lm-btn lm-btn--sm" type="button" id="btnTema">Tema escuro</button>
+  </nav>
+
+  <header class="topo">
+    <div>
+      <p class="lm-eyebrow">Demonstração</p>
+      <h1>Cardápio e cozinha</h1>
+      <p class="lm-lead">Monte um pedido com opcionais, veja o total recalculado a cada escolha e acompanhe o pedido na cozinha. Roda inteiro no navegador, com dados de exemplo.</p>
+    </div>
+    <button class="lm-btn lm-btn--ghost lm-btn--sm" type="button" id="zerar">Zerar demonstração</button>
+  </header>
+
+  <div class="demo">
+    <div>
+      <h2 class="lm-eyebrow">Cardápio</h2>
+      <div class="grade" id="cardapio"></div>
+    </div>
+
+    <aside class="lm-card carrinho" aria-label="Comanda">
+      <div class="lm-card__head">
+        <h3 class="lm-card__title">Comanda</h3>
+        <span class="lm-chip" id="qtdCarrinho">0 itens</span>
+      </div>
+      <ul class="carrinho__itens" id="itens"></ul>
+      <p class="lm-empty" id="vazio">Nenhum item ainda. Escolha um prato para começar.</p>
+      <div class="carrinho__total"><span>Total</span><span class="preco" id="total">R$ 0,00</span></div>
+      <div class="lm-row" style="margin-top:12px">
+        <button class="lm-btn lm-btn--primary" type="button" id="enviar">Enviar para a cozinha</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bloco">
+    <h2>Cozinha (KDS)</h2>
+    <p class="lm-meta">Cada pedido enviado entra em Recebido. Avance o estado para ver o fluxo que a API do MesaZero registra como evento imutável.</p>
+    <div class="kds" id="kds"></div>
+    <p class="lm-empty" id="kdsVazio">Nenhum pedido na cozinha.</p>
+  </section>
+
+  <div class="lm-callout">
+    <p class="lm-callout__title">Dados de exemplo</p>
+    <p>Pratos, opcionais e preços desta tela são ilustrativos. Na aplicação real o preço é recalculado no servidor e o pedido gera evento no banco, não no navegador.</p>
+  </div>
+
+  <footer class="rodape">
+    <p>MesaZero · demonstração estática em Lavanda Minimal. O estado fica salvo neste navegador.</p>
+  </footer>
+</div>
+</body>
+</html>

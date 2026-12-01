@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MesaZero · DRE por canal e por prato</title>
+<meta name="description" content="DRE do MesaZero com dados de exemplo: receita, comissão de marketplace, taxa de PSP, CMV e lucro por canal e por prato.">
+<meta name="theme-color" content="#f6f6f8">
+<meta name="color-scheme" content="light dark">
+<!-- Tipografia local do Lavanda Minimal: DM Sans (dm-sans.woff2) e Roboto Flex (roboto-flex.woff2). -->
+<link rel="stylesheet" href="assets/lavanda.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/tema.js" defer></script>
+<style>
+  /* Ajustes locais: o restante vem de assets/site.css, só com tokens do sistema. */
+  .lm-root { background: var(--lm-canvas); }
+  .top-nav .lm-chip--filter { min-block-size: 32px; }
+</style>
+</head>
+<body class="lm-root">
+<div class="top-site">
+  <nav class="top-nav" aria-label="Seções">
+    <a class="lm-btn lm-btn--sm" href="index.html">Produto</a>
+    <a class="lm-btn lm-btn--sm" href="cardapio.html">Demonstração</a>
+    <a class="lm-btn lm-btn--sm" href="dre.html" aria-current="page">DRE</a>
+    <button class="lm-btn lm-btn--sm" type="button" id="btnTema">Tema escuro</button>
+  </nav>
+
+  <header class="topo">
+    <div>
+      <p class="lm-eyebrow">Demonstração · números de exemplo</p>
+      <h1>DRE conciliado</h1>
+      <p class="lm-lead">A mesma conta que o MesaZero fecha no código: nota fiscal, repasse do PSP, fatura de marketplace e ficha técnica na mesma linha, para mostrar lucro por canal e por prato.</p>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="lm-kpi"><span class="lm-kpi__label">Receita do mês</span><span class="lm-kpi__value">R$ 62.480</span><span class="lm-kpi__delta">3 canais</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">Lucro líquido</span><span class="lm-kpi__value">R$ 11.203</span><span class="lm-kpi__delta lm-kpi__delta--up">17,9% da receita</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">CMV</span><span class="lm-kpi__value">31,4<span class="lm-kpi__unit">%</span></span><span class="lm-kpi__delta">meta: até 33%</span></div>
+    <div class="lm-kpi"><span class="lm-kpi__label">Taxa do canal</span><span class="lm-kpi__value">6,8<span class="lm-kpi__unit">%</span></span><span class="lm-kpi__delta">PSP + marketplace</span></div>
+  </div>
+
+  <section class="bloco">
+    <h2>Por canal</h2>
+    <p class="lm-meta">Cada canal desconta o que realmente cobra: comissão, taxa de cartão e entrega.</p>
+    <div class="lm-table-wrap">
+      <table class="lm-table">
+        <caption>Demonstração com 30 dias de exemplo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Canal</th>
+            <th scope="col" class="is-num">Receita</th>
+            <th scope="col" class="is-num">Comissão</th>
+            <th scope="col" class="is-num">Taxa de PSP</th>
+            <th scope="col" class="is-num">CMV</th>
+            <th scope="col" class="is-num">Lucro</th>
+            <th scope="col" class="is-num">Margem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Salão</td><td class="is-num">28.100</td><td class="is-num">—</td><td class="is-num">562</td><td class="is-num">8.712</td><td class="is-num">8.296</td><td class="is-num">29,5%</td></tr>
+          <tr><td>Delivery próprio</td><td class="is-num">19.380</td><td class="is-num">—</td><td class="is-num">775</td><td class="is-num">6.395</td><td class="is-num">3.410</td><td class="is-num">17,6%</td></tr>
+          <tr><td>iFood</td><td class="is-num">15.000</td><td class="is-num">3.450</td><td class="is-num">600</td><td class="is-num">5.100</td><td class="is-num">-503</td><td class="is-num">-3,4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lm-callout lm-callout--danger" style="margin-top:14px">
+      <p class="lm-callout__title">iFood dá prejuízo neste exemplo</p>
+      <p>Com 23% de comissão e CMV de 34%, o prato vendido no marketplace perde dinheiro. É exatamente o que o DRE existe para mostrar antes de o mês fechar.</p>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>Por prato</h2>
+    <p class="lm-meta">Ficha técnica do prato cruzada com o preço praticado em cada canal.</p>
+    <div class="lm-table-wrap">
+      <table class="lm-table">
+        <thead>
+          <tr>
+            <th scope="col">Prato</th>
+            <th scope="col" class="is-num">Preço</th>
+            <th scope="col" class="is-num">CMV</th>
+            <th scope="col" class="is-num">Margem</th>
+            <th scope="col">Preço mínimo sugerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Pizza margherita</td><td class="is-num">54,90</td><td class="is-num">16,20</td><td class="is-num"><span class="lm-chip lm-chip--success">30,5%</span></td><td>49,10</td></tr>
+          <tr><td>Hambúrguer artesanal</td><td class="is-num">38,50</td><td class="is-num">14,80</td><td class="is-num"><span class="lm-chip lm-chip--success">18,4%</span></td><td>36,00</td></tr>
+          <tr><td>Batata rústica</td><td class="is-num">24,00</td><td class="is-num">6,10</td><td class="is-num"><span class="lm-chip lm-chip--success">41,3%</span></td><td>19,80</td></tr>
+          <tr><td>Salada caesar</td><td class="is-num">32,00</td><td class="is-num">12,40</td><td class="is-num"><span class="lm-chip lm-chip--warning">8,8%</span></td><td>30,50</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="lm-callout">
+    <p class="lm-callout__title">Números de exemplo</p>
+    <p>Nenhuma linha desta tabela veio de uma loja real. O cálculo é o mesmo do módulo <span class="lm-file-path__value">apps/api/src/dre</span>; os valores são ilustrativos.</p>
+  </div>
+
+  <footer class="rodape">
+    <p>MesaZero · demonstração estática em Lavanda Minimal.</p>
+  </footer>
+</div>
+</body>
+</html>
